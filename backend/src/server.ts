@@ -11,11 +11,12 @@ import { db } from './config/database';
 dotenv.config();
 
 const app: Application = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
   process.env.PORTFOLIO_FRONTEND_URL || 'http://localhost:3000',
-  process.env.ADMIN_FRONTEND_URL    || 'http://localhost:3001',
+  process.env.ADMIN_FRONTEND_URL || 'http://localhost:3001',
 ].map(o => o.trim()).filter(Boolean);
 
 app.use(cors({
